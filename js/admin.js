@@ -46,7 +46,7 @@ V.aOrders=()=>{const f=M.flags.af==null?0:M.flags.af;const tabs=[[0,'جديد'],
  <div class="atabs">${tabs.map(([k,l])=>{const n=S.orders.filter(o=>!o.cancelled&&o.status===k&&(k<4||isToday(o.at))).length;return `<button class="${f===k?'on':''} s${k}" data-af="${k}">${l}<i>${n}</i></button>`}).join('')}</div>
  <div class="pad">${list.map(orderCard).join('')||`<div class="empty dk">${ic('check')}<b>ما في طلبات هون</b><small>${f===0?'أول ما يوصل طلب جديد بتسمع صوت تنبيه':''}</small></div>`}</div></div>${anav('aOrders')}`};
 V.aOrders.live=true;
-function elapsed(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'الآن':m+' د'}
+function elapsed(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'الآن':m<60?m+' د':Math.floor(m/60)+' س'}
 function nextLabel(o){return [`${ic('check')} قبول وإدخال للفرن`,`${ic('bag')} جاهز`,o.type==='del'?`${ic('bike')} تسليم للمندوب`:`${ic('check')} تم الاستلام`,`${ic('check')} تم التوصيل`][o.status]}
 function orderCard(o){const late=o.status<2&&(Date.now()-o.at)>20*6e4;return `<div class="aord s${o.status} ${late?'late':''}">
  <div class="ao-h" data-ord="${o.id}"><div><b>${o.id}</b><small>${esc(o.cust.n)} · ${o.type==='del'?`${ic('bike','xs')} ${esc(o.area)}`:`${ic('store','xs')} استلام`}</small></div><span class="tmr ${late?'red':''}">${ic('clock','xs')} <span data-since="${o.at}">${elapsed(o.at)}</span></span></div>

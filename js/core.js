@@ -118,7 +118,7 @@ function badge(n){return n?`<i class="bdg">${n}</i>`:''}
 /* tilt on pointer */
 function tiltify(el){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(600px) rotateY(${x*-10}deg) rotateX(${y*8}deg) translateZ(0)`});el.addEventListener('pointerleave',()=>{el.style.transform=''})}
 /* count up */
-function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),dur=900,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function countUp(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),dur=900,t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 
 /* ---------- sound: soft chime (ting) ---------- */
 let actx=null;
