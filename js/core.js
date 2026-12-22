@@ -145,4 +145,4 @@ function flyTo(fromEl,img){const target=$('#cartfab')||$('.bn-cart')||$('.cbar')
 function openPrint(html){const p=$('#print');p.innerHTML=`<div class="pr-bar"><button class="btn sm ghost" id="prClose">${ic('x')} إغلاق</button><button class="btn sm red" id="prGo">${ic('print')} طباعة</button></div><div class="pr-paper">${html}</div>`;p.classList.add('on');$('#prClose').onclick=closePrint;$('#prGo').onclick=()=>{if(window.AndroidBridge&&AndroidBridge.print)AndroidBridge.print();else window.print()}}
 function closePrint(){const p=$('#print');p.classList.remove('on');p.innerHTML=''}
 
-function pingOther(){const d=$('#switch .dot');if(d){d.classList.remove('on');void d.offsetWidth;d.classList.add('on')}}
+function pingOther(){const d=$('#switch .dot');if(!d)return;if(M.mode==='a'){d.style.left='auto';d.style.right='14px'}else{d.style.right='auto';d.style.left='14px'}d.classList.remove('on');void d.offsetWidth;d.classList.add('on')}

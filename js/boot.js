@@ -13,7 +13,7 @@ window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){S=JSON.parse(e
 (function(){
  S=load();if(!S||S.v!==1){seed();S.seededAt=Date.now();save()}
  // keep demo orders fresh: shift sample orders so the dashboard always looks live
- else{const d=Date.now()-(S.seededAt||Date.now());if(d>10*6e4){S.orders.forEach(o=>{if(o.mine)return;o.at+=d;(o.hist||[]).forEach(h=>h.at+=d)});S.seededAt=Date.now();save()}}
+ else{const nw=Math.max(...S.orders.filter(o=>!o.mine).map(o=>o.at));const d=Date.now()-2*6e4-nw;if(d>10*6e4){S.orders.forEach(o=>{if(o.mine)return;o.at+=d;(o.hist||[]).forEach(h=>h.at+=d)});save()}}
  const ph=$('#phone');
  ph.insertAdjacentHTML('afterbegin',`<div id="switch"><span class="pill"></span><button data-m="c" class="on">📱 تطبيق الزبون</button><button data-m="a">👨‍🍳 لوحة المطعم</button><span class="dot"></span></div>`);
  ph.insertAdjacentHTML('beforeend',`<canvas id="fx"></canvas><div id="print"></div>`);

@@ -59,7 +59,7 @@ function seedOrders(menu){
 function seed(){
  const menu=seedMenu();menu.forEach(m=>m.av=true);
  S={v:1,rev:0,
-  settings:{name:'مطعم زاد',short:'زاد',slogan:'الطعم الأصيل بمكان واحد!',phone:'+962 7X XXX XXXX',wa:'+962 7X XXX XXXX',open:true,hours:'6:30 ص – 11:30 م',city:'عمّان',addr:'عمّان – خلدا، شارع وصفي التل',minOrder:2.00,eta:35,points:10,pinAdmin:'1234',cur:'د.أ'},
+  settings:{name:'مطعم زاد',short:'زاد',slogan:'الطعم الأصيل بمكان واحد!',phone:'+962 7X XXX XXXX',wa:'+962 7X XXX XXXX',open:true,hours:'6:30 ص – 11:30 م',city:'عمّان',addr:'عمّان – خلدا، شارع وصفي التل',minOrder:1.00,eta:35,points:10,pinAdmin:'1234',cur:'د.أ'},
   cats:CATS.map(c=>({...c})),menu,areas:AREAS.map(a=>({...a})),
   offers:[
    {id:'o1',t:'فطور الجمعة العائلي',s:'خصم 15% على فطور زاد العائلي كل جمعة',img:'breakfast',code:'JUMAA15',pct:15,on:true,item:'b1'},

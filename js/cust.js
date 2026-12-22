@@ -3,6 +3,7 @@
 const mItem=id=>S.menu.find(m=>m.id===id);
 const catOf=id=>S.cats.find(c=>c.id===id);
 const cartCount=()=>S.cart.reduce((s,c)=>s+c.q,0);
+const pcs=n=>n===1?'قطعة':n===2?'قطعتين':n<=10?n+' قطع':n+' قطعة';
 const lineUnit=c=>{const m=mItem(c.id);return (m?m.p:0)+(c.opts||[]).reduce((s,o)=>s+o.p,0)};
 const cartSub=()=>S.cart.reduce((s,c)=>s+lineUnit(c)*c.q,0);
 const myOrders=()=>S.orders.filter(o=>o.mine);
@@ -122,7 +123,7 @@ V.cart=()=>{const type=M.flags.type||'del';const t=totals(type);
   const g=$('#ctGo',r);if(g)g.onclick=()=>{if(t.sub<S.settings.minOrder){toast(`الحد الأدنى للطلب ${jd(S.settings.minOrder)} د.أ`,'err');return}if(!S.user.logged)login(()=>go('checkout'));else go('checkout')};
  });
  if(!S.cart.length)return `<div class="scr">${topbar('السلة')}<div class="empty big"><img src="img/mark.png" alt=""><b>سلتك فاضية</b><small>الفرن شغّال وبستناك 🔥</small><button class="btn red press" data-tab="menu">تصفّح القائمة</button></div></div>`;
- return `<div class="scr has-foot">${topbar('السلة',{right:`<span class="tb-cnt">${cartCount()} صنف</span>`})}<div class="pad">
+ return `<div class="scr has-foot">${topbar('السلة',{right:`<span class="tb-cnt">${pcs(cartCount())}</span>`})}<div class="pad">
  <div class="seg"><button class="${type==='del'?'on':''}" data-ty="del">${ic('bike')} توصيل</button><button class="${type==='pick'?'on':''}" data-ty="pick">${ic('store')} استلام من المطعم</button></div>
  ${type==='del'?`<button class="row-btn press" id="ctArea">${ic('pin')}<div><b>التوصيل إلى ${esc(S.user.area)}</b><small>رسوم التوصيل ${jd(areaFee(S.user.area))} د.أ · ${(S.areas.find(a=>a.n===S.user.area)||{}).min||30} دقيقة تقريباً</small></div>${ic('chev')}</button>`:`<div class="row-btn">${ic('store')}<div><b>${esc(S.settings.name)} – ${esc(S.settings.addr.split('–')[1]||S.settings.addr)}</b><small>جاهز خلال 15 دقيقة تقريباً</small></div></div>`}
  <div class="clist">${S.cart.map(c=>{const m=mItem(c.id);return `<div class="cline"><img src="${IMG(m.img)}" alt=""><div class="cl-b"><b>${esc(m.n)}</b>${c.opts.length?`<small>${c.opts.map(o=>esc(o.n)).join('، ')}</small>`:''}${c.note?`<small class="nt">📝 ${esc(c.note)}</small>`:''}<span>${money(lineUnit(c)*c.q)}</span></div><div class="qty sm"><button data-q="1" data-k="${esc(c.key)}">${ic('plus')}</button><b>${c.q}</b><button data-q="-1" data-k="${esc(c.key)}">${ic(c.q>1?'minus':'trash')}</button></div></div>`}).join('')}</div>
@@ -157,7 +158,7 @@ V.checkout=()=>{const type=M.flags.type||'del';const t=totals(type);const pay=M.
  });
  return `<div class="scr has-foot">${topbar('تأكيد الطلب')}<div class="pad">
  ${type==='del'?`<div class="card"><div class="card-h">${ic('pin')}<b>عنوان التوصيل</b></div>
-  <div class="map"><svg viewBox="0 0 320 130"><defs><pattern id="mp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 13h26M13 0v26" stroke="#E7D3B4" stroke-width="5"/></pattern></defs><rect width="320" height="130" fill="#F6EAD6"/><rect width="320" height="130" fill="url(#mp)"/><path d="M-10 90 Q80 60 160 78 T340 50" stroke="#fff" stroke-width="14" fill="none"/><path d="M200 -10 L170 140" stroke="#fff" stroke-width="10"/><circle cx="60" cy="40" r="16" fill="#CFE3C2"/><circle cx="270" cy="105" r="20" fill="#CFE3C2"/></svg><span class="mpin">${ic('pin')}</span><span class="mpulse"></span></div>
+  <div class="map"><svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice"><defs><pattern id="mp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 13h26M13 0v26" stroke="#E7D3B4" stroke-width="5"/></pattern></defs><rect width="320" height="130" fill="#F6EAD6"/><rect width="320" height="130" fill="url(#mp)"/><path d="M-10 90 Q80 60 160 78 T340 50" stroke="#fff" stroke-width="14" fill="none"/><path d="M200 -10 L170 140" stroke="#fff" stroke-width="10"/><circle cx="60" cy="40" r="16" fill="#CFE3C2"/><circle cx="270" cy="105" r="20" fill="#CFE3C2"/></svg><span class="mpin">${ic('pin')}</span><span class="mpulse"></span></div>
   <button class="row-btn press" id="coArea"><div><b>${esc(S.user.area)}، ${esc(S.settings.city)}</b><small>تغيير المنطقة</small></div>${ic('chev')}</button>
   <textarea id="coAddr" rows="2" placeholder="الشارع، رقم العمارة، الطابق، أقرب معلم">${esc(S.user.addr)}</textarea>
   <button class="link" id="coLoc">${ic('pin')} استخدم موقعي الحالي</button></div>`:`<div class="card"><div class="card-h">${ic('store')}<b>استلام من المطعم</b></div><p class="mut">${esc(S.settings.addr)} · بنبلّغك أول ما يجهز طلبك.</p></div>`}
@@ -168,7 +169,7 @@ V.checkout=()=>{const type=M.flags.type||'del';const t=totals(type);const pay=M.
   ${pay==='cliq'?`<div class="cliq"><small>حوّل على الاسم المستعار</small><b>ZADRESTAURANT</b><small>وبنأكد الدفع تلقائياً</small></div>`:''}
  </div>
  <div class="card"><div class="card-h">${ic('chat')}<b>ملاحظة للمندوب</b></div><textarea id="coNote" rows="2" placeholder="مثلاً: رن الجرس مرتين"></textarea></div>
- <div class="sum"><div><span>المجموع (${cartCount()} صنف)</span>${money(t.sub)}</div>${t.disc?`<div class="g"><span>خصم ${esc(M.flags.coupon)}</span><b>- ${jd(t.disc)}</b></div>`:''}<div><span>${type==='del'?'التوصيل':'الاستلام'}</span>${type==='del'?money(t.fee):'<b>مجاناً</b>'}</div><div class="tot"><span>الإجمالي</span>${money(t.total)}</div></div>
+ <div class="sum"><div><span>المجموع (${pcs(cartCount())})</span>${money(t.sub)}</div>${t.disc?`<div class="g"><span>خصم ${esc(M.flags.coupon)}</span><b>- ${jd(t.disc)}</b></div>`:''}<div><span>${type==='del'?'التوصيل':'الاستلام'}</span>${type==='del'?money(t.fee):'<b>مجاناً</b>'}</div><div class="tot"><span>الإجمالي</span>${money(t.total)}</div></div>
  </div></div><div class="foot"><button class="btn red big press" id="coGo">${ic('check')} تأكيد الطلب · ${jd(t.total)} د.أ</button></div>`};
 function placeOrder(type,t,pay,when,note){
  if(type==='del'&&!(S.user.addr||'').trim()){toast('اكتب عنوان التوصيل','err');$('#coAddr').focus();return}
@@ -211,7 +212,7 @@ function reorder(o){o.items.forEach(i=>{const m=mItem(i.id);if(m&&m.av){const ke
 /* ---------- orders ---------- */
 V.orders=()=>{const my=myOrders();
  return `<div class="scr has-nav">${topbar('طلباتي',{noBack:1})}<div class="pad">
- ${my.length?my.map(o=>`<button class="ocrd press" data-go="track" data-p='{"id":"${o.id}"}'><div class="oc-imgs">${o.items.slice(0,3).map(i=>`<img src="${IMG(i.img)}" alt="">`).join('')}</div><div class="oc-b"><b>${o.id} · ${o.items.length} أصناف</b><small>${dayLabel(o.at)} ${hm(o.at)} · ${o.type==='del'?'توصيل':'استلام'}</small>${money(o.total)}</div><span class="st st${o.cancelled?'x':o.status}">${o.cancelled?'ملغي':STAGES[o.status].a}</span></button>`).join(''):`<div class="empty big"><img src="img/mark.png" alt=""><b>لسا ما طلبت إشي</b><small>أول طلب إلك عليه خصم 10% بكود ZAD10</small><button class="btn red press" data-tab="menu">اطلب هلّق</button></div>`}
+ ${my.length?my.map(o=>`<button class="ocrd press" data-go="track" data-p='{"id":"${o.id}"}'><div class="oc-imgs">${o.items.slice(0,3).map(i=>`<img src="${IMG(i.img)}" alt="">`).join('')}</div><div class="oc-b"><b>${o.id} · ${pcs(o.items.reduce((a,i)=>a+i.q,0))}</b><small>${dayLabel(o.at)} ${hm(o.at)} · ${o.type==='del'?'توصيل':'استلام'}</small>${money(o.total)}</div><span class="st st${o.cancelled?'x':o.status}">${o.cancelled?'ملغي':STAGES[o.status].a}</span></button>`).join(''):`<div class="empty big"><img src="img/mark.png" alt=""><b>لسا ما طلبت إشي</b><small>أول طلب إلك عليه خصم 10% بكود ZAD10</small><button class="btn red press" data-tab="menu">اطلب هلّق</button></div>`}
  </div></div>${cartBar()}${cnav('orders')}`};
 V.orders.live=true;
 
