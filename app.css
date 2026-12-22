@@ -524,3 +524,7 @@ svg.line{width:100%;height:auto;direction:ltr}
 .tk-i{display:flex;gap:6px;text-align:right;padding:3px 0;font-size:13px}.tk-i span:nth-child(2){flex:1}.tk-i small{display:block;font-size:11px;color:#555}
 .tk p{font-size:12px;margin-top:4px}.tk-th{font-family:var(--disp);font-size:16px!important;color:var(--red2)}
 @media print{body{background:#fff;overflow:visible}#stage{display:block;background:none}#phone{width:auto;height:auto;box-shadow:none;border-radius:0;overflow:visible}#app,#switch,#side-note,#sheet-root,#toast,.pr-bar,.notif{display:none!important}#print{position:static;display:block!important;background:none;padding:0}.pr-paper{box-shadow:none;width:80mm;margin:0 auto}}
+.mny small{display:inline!important;margin:0!important;font-size:11px!important;line-height:1!important;-webkit-line-clamp:unset!important;overflow:visible!important;width:auto!important;padding:0!important;color:var(--mut)}
+.scr.dk .mny small,.aord .mny small{color:#bfa588}
+.cbar .mny small{color:#ffd7cf}
+.tb-cnt{white-space:nowrap;padding-left:4px}

@@ -56,7 +56,7 @@ V.home=()=>{
  const act=activeOrder();const offs=S.offers.filter(o=>o.on);
  after(()=>{const r=$('#app');bindFood(r);const c=$('#hmFx');if(c)embers(c,{n:22});
   // hero carousel
-  const tr=$('.hero-tr',r);if(tr){let i=0;const n=offs.length;const dots=$$('.hero-dots i',r);const set=k=>{i=(k+n)%n;tr.style.transform=`translateX(${i*100}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
+  const tr=$('.hero-tr',r);if(tr){let i=0;const n=offs.length;const dots=$$('.hero-dots i',r);const set=k=>{i=(k+n)%n;tr.style.transform=`translateX(${-i*100}%)`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))};
    clearInterval(M.flags.hero);M.flags.hero=setInterval(()=>{if(!tr.isConnected){clearInterval(M.flags.hero);return}set(i+1)},4200);
    let x0=null;tr.parentNode.addEventListener('pointerdown',e=>x0=e.clientX);tr.parentNode.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)set(i+(d>0?1:-1))})}
   $$('[data-cat]',r).forEach(b=>b.addEventListener('click',()=>tab('menu',{cat:b.dataset.cat})));
