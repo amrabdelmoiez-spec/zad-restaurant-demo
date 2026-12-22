@@ -107,11 +107,12 @@ window.__appBack=()=>{if($('#sheet-root.open')){closeSheet();return true}if($('#
 function topbar(title,o={}){return `<header class="top ${o.cls||''}">${o.noBack?'<span class="tb-sp"></span>':`<button class="tb-btn" data-back>${ic('back')}</button>`}<h2>${title}</h2>${o.right||'<span class="tb-sp"></span>'}</header>`}
 function toast(msg,kind=''){const t=$('#toast');t.className='on '+kind;t.innerHTML=msg;clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2300)}
 function notify(title,sub,icn='bell'){const r=$('#phone');const n=document.createElement('div');n.className='notif';n.innerHTML=`<div class="nt-ic">${ic(icn)}</div><div><b>${esc(title)}</b><small>${esc(sub)}</small></div>`;r.appendChild(n);requestAnimationFrame(()=>n.classList.add('on'));n.onclick=()=>{n.remove()};setTimeout(()=>{n.classList.remove('on');setTimeout(()=>n.remove(),500)},4200)}
-function sheet(html,o={}){const r=$('#sheet-root');r.innerHTML=`<div class="sh-bg"></div><div class="sh ${o.cls||''}"><div class="sh-grab"></div>${html}</div>`;r.classList.add('open');$('.sh-bg',r).onclick=closeSheet;bindCommon(r);if(o.after)o.after(r);
+let shT=0;
+function sheet(html,o={}){const r=$('#sheet-root');clearTimeout(shT);r.classList.remove('closing');r.innerHTML=`<div class="sh-bg"></div><div class="sh ${o.cls||''}"><div class="sh-grab"></div>${html}</div>`;r.classList.add('open');$('.sh-bg',r).onclick=closeSheet;bindCommon(r);if(o.after)o.after(r);
  // drag to close
  const sh=$('.sh',r),g=$('.sh-grab',r);let y0=null;g.addEventListener('pointerdown',e=>{y0=e.clientY;sh.style.transition='none';g.setPointerCapture(e.pointerId)});g.addEventListener('pointermove',e=>{if(y0==null)return;const d=Math.max(0,e.clientY-y0);sh.style.transform=`translateY(${d}px)`});g.addEventListener('pointerup',e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;sh.style.transition='';if(d>90)closeSheet();else sh.style.transform=''});
  return r}
-function closeSheet(){const r=$('#sheet-root');if(!r.classList.contains('open'))return;r.classList.add('closing');setTimeout(()=>{r.className='';r.innerHTML=''},280)}
+function closeSheet(){const r=$('#sheet-root');if(!r.classList.contains('open'))return;r.classList.add('closing');clearTimeout(shT);shT=setTimeout(()=>{r.className='';r.innerHTML=''},280)}
 function badge(n){return n?`<i class="bdg">${n}</i>`:''}
 
 /* tilt on pointer */

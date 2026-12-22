@@ -96,7 +96,7 @@ b{font-weight:800}
 
 /* ---------- splash ---------- */
 .splash{position:absolute;inset:0;background:#120a06;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#fff}
-.sp-bg{position:absolute;inset:-6%}.sp-bg img{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-in-out infinite alternate;filter:brightness(.55) saturate(1.2)}
+.sp-bg{position:absolute;inset:-6%}.sp-bg img{width:100%;height:100%;object-fit:cover;animation:kb 9s ease-in-out infinite alternate;filter:brightness(.72) saturate(1.2);object-position:28% 50%}
 .sp-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 110%,#ff6a1f88,transparent 60%),linear-gradient(180deg,#120a06cc,transparent 35%,transparent 60%,#120a06ee)}
 .embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .sp-c{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-40px}
@@ -429,8 +429,8 @@ textarea:focus,.fld input:focus,.cp input:focus{border-color:var(--red)}
 
 /* ---------- restaurant panel (dark wood) ---------- */
 .alog{position:absolute;inset:0;overflow:hidden;color:#fff;display:flex;align-items:center}
-.alog>img{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;filter:brightness(.5)}
-.al-sh{position:absolute;inset:0;background:linear-gradient(180deg,#1b120d66,#1b120df2 55%)}
+.alog>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 50%;filter:brightness(.8)}
+.al-sh{position:absolute;inset:0;background:linear-gradient(180deg,#1b120d22,#1b120dcc 38%,#1b120df5 62%)}
 .al-c{position:relative;z-index:2;width:100%;padding:24px;text-align:center}
 .al-logo{width:220px;margin:0 auto 6px;filter:drop-shadow(0 14px 24px #000a);animation:drop 1s cubic-bezier(.3,1.6,.5,1) both}
 .al-c h2{font-family:var(--disp);font-weight:400;font-size:27px;color:#ffcf6b}.al-c p{color:#d7c1a4;font-size:13.5px;margin-bottom:20px}

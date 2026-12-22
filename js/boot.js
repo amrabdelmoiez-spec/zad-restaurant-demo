@@ -11,7 +11,9 @@ function switchMode(m){if(M.mode===m)return;
 function updSwitch(){const on=$('#switch button.on'),pill=$('#switch .pill');if(!on||!pill)return;pill.style.width=on.offsetWidth+'px';pill.style.left=on.offsetLeft+'px'}
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){S=JSON.parse(e.newValue);softRender()}});
 (function(){
- S=load();if(!S||S.v!==1){seed();save()}
+ S=load();if(!S||S.v!==1){seed();S.seededAt=Date.now();save()}
+ // keep demo orders fresh: shift sample orders so the dashboard always looks live
+ else{const d=Date.now()-(S.seededAt||Date.now());if(d>10*6e4){S.orders.forEach(o=>{if(o.mine)return;o.at+=d;(o.hist||[]).forEach(h=>h.at+=d)});S.seededAt=Date.now();save()}}
  const ph=$('#phone');
  ph.insertAdjacentHTML('afterbegin',`<div id="switch"><span class="pill"></span><button data-m="c" class="on">📱 تطبيق الزبون</button><button data-m="a">👨‍🍳 لوحة المطعم</button><span class="dot"></span></div>`);
  ph.insertAdjacentHTML('beforeend',`<canvas id="fx"></canvas><div id="print"></div>`);

@@ -44,7 +44,7 @@ function openItem(id){const m=mItem(id);if(!m)return;const sel={};(m.opts||[]).f
  }})}
 
 /* ---------- splash ---------- */
-V.splash=()=>{after(()=>{const c=$('#spFx');if(c)embers(c,{n:46});setTimeout(()=>{if(cur().v==='splash')tab('home')},3600)});
+V.splash=()=>{after(()=>{const c=$('#spFx');if(c)embers(c,{n:46});setTimeout(()=>{if(cur().v==='splash')tab('home')},5200)});
  return `<div class="splash"><div class="sp-bg"><img src="img/oven.jpg" alt=""></div><canvas id="spFx" class="embers"></canvas><div class="sp-glow"></div>
  <div class="sp-c"><img class="sp-logo" src="img/logo.png" alt="مطعم زاد">${ribbon(esc(S.settings.slogan),'big')}<p class="sp-sub">مذاق شهي .. وجودة عالية</p></div>
  <button class="btn cream big press sp-go" data-tab="home">يلا نطلب ${ic('chev')}</button><small class="sp-foot">نسخة تجريبية · ${esc(S.settings.city)}</small></div>`};

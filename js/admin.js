@@ -24,7 +24,7 @@ V.aHome=()=>{const td=S.orders.filter(o=>isToday(o.at)&&!o.cancelled);const sale
   $$('[data-ord]',r).forEach(b=>b.onclick=()=>go('aOrder',{id:b.dataset.ord}))});
  return `<div class="scr has-nav dk">
  <div class="ah-top"><div><small>${greet()} 👋</small><h1>${esc(S.settings.name)}</h1></div><button class="openx ${S.settings.open?'on':''}" id="ahOpen"><i></i>${S.settings.open?'مفتوح':'مسكّر'}</button></div>
- ${nw.length?`<button class="alert-new press" data-ord="${nw[0].id}"><span class="an-ring">${ic('bell')}</span><div><b>${nw.length} ${nw.length>2?'طلبات جديدة':'طلب جديد'} بانتظارك</b><small>${esc(nw[0].cust.n)} · ${nw[0].items.length} أصناف · ${jd(nw[0].total)} د.أ</small></div>${ic('chev')}</button>`:''}
+ ${nw.length?`<button class="alert-new press" data-ord="${nw[0].id}"><span class="an-ring">${ic('bell')}</span><div><b>${nw.length===1?'طلب جديد':nw.length===2?'طلبين جداد':nw.length+' طلبات جديدة'} بانتظارك</b><small>${esc(nw[0].cust.n)} · ${nw[0].items.length} أصناف · ${jd(nw[0].total)} د.أ</small></div>${ic('chev')}</button>`:''}
  <div class="kpis">
   <div class="kpi k1"><small>مبيعات اليوم</small><b><span data-count="${sales.toFixed(3)}" data-dec="3">0</span><em>د.أ</em></b><i class="up">▲ 12% عن أمس</i></div>
   <div class="kpi k2"><small>طلبات اليوم</small><b><span data-count="${td.length}">0</span></b><i>${td.filter(o=>o.type==='del').length} توصيل · ${td.filter(o=>o.type==='pick').length} استلام</i></div>
